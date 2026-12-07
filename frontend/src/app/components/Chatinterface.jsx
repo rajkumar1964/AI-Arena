@@ -17,10 +17,11 @@ import {
   Zap
 } from 'lucide-react';
 
-const API_URL = 'https://ai-arena-unrm.onrender.com/invoke';
+const API_URL = import.meta.env.DEV
+  ? 'http://localhost:3000/invoke'
+  : '/invoke';
 
-// const API_URL = 'http://localhost:3000/invoke';
-
+  
 const SAMPLE_PROMPTS = [
   {
     icon: Code2,

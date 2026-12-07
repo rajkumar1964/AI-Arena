@@ -6,16 +6,17 @@ import rungraph from "../src/ai/graph.ai.js";
 const app = express();
 app.use(express.json())
 
+app.use(cors({
+    origin: ["http://localhost:5173", "https://ai-arena-unrm.onrender.com"],
+    methods: ["GET", "POST"],
+    credentials: true
+}))
+
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
 app.use(express.static(path.join(__dirname, "..", "dist")));
 
-app.use(cors({
-    origin:["http://localhost:5173", "https://ai-arena-unrm.onrender.com/"],
-    methods:["GET", "POST"],
-    credentials:true
 
-}))
 app.get("/", async (req, res) => {
     const result = await rungraph("write factorial");
     res.json(result);
